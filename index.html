@@ -1,0 +1,884 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>阆中市居家养老服务包原型 V4</title>
+  <style>
+    :root {
+      --green: #31c56b;
+      --green-dark: #169753;
+      --bg: #f4f1e7;
+      --ink: #23362e;
+      --muted: #7f9189;
+      --orange: #f08a23;
+      --blue: #4f82cc;
+      --purple: #8d69dc;
+      --line: #edf2ed;
+      --shadow: 0 10px 26px rgba(38, 68, 50, .08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(180deg, #fafbf8, #ebe7dc);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+    }
+
+    .phone {
+      width: 390px;
+      height: 844px;
+      background: var(--bg);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 24px 80px rgba(20, 35, 28, .2);
+    }
+
+    .status {
+      height: 35px;
+      padding: 9px 18px 0;
+      background: #fff;
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .net { display: flex; align-items: center; gap: 4px; font-size: 12px; }
+    .net i { width: 4px; border-radius: 4px; background: #222; display: block; }
+    .net i:nth-child(1) { height: 5px; opacity: .45; }
+    .net i:nth-child(2) { height: 8px; opacity: .65; }
+    .net i:nth-child(3) { height: 11px; opacity: .85; }
+    .net i:nth-child(4) { height: 13px; }
+
+    .top {
+      height: 56px;
+      background: #fff;
+      display: grid;
+      grid-template-columns: 54px 1fr 54px;
+      align-items: center;
+      padding: 0 12px;
+      text-align: center;
+      font-size: 17px;
+      font-weight: 900;
+    }
+
+    .more {
+      justify-self: end;
+      width: 42px;
+      height: 28px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: #f5f6f5;
+      font-size: 18px;
+    }
+
+    .green-top {
+      background: linear-gradient(180deg, #25bd63, #37ce74);
+      padding: 12px 12px 14px;
+    }
+
+    .search {
+      height: 34px;
+      border-radius: 18px;
+      background: rgba(19, 116, 58, .28);
+      color: rgba(255,255,255,.92);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 14px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .glass {
+      width: 14px;
+      height: 14px;
+      border: 2px solid #fff;
+      border-radius: 50%;
+      position: relative;
+      opacity: .9;
+      flex: 0 0 auto;
+    }
+    .glass:after {
+      content: "";
+      position: absolute;
+      width: 7px;
+      height: 2px;
+      right: -6px;
+      bottom: -3px;
+      border-radius: 2px;
+      background: #fff;
+      transform: rotate(45deg);
+    }
+
+    .scroll {
+      height: 739px;
+      overflow-y: auto;
+      padding: 10px 12px 92px;
+      scrollbar-width: none;
+    }
+    .scroll::-webkit-scrollbar { display: none; }
+
+    .hero {
+      height: 207px;
+      border-radius: 12px;
+      padding: 0;
+      background: #fff;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .hero img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      height: 24px;
+      margin-bottom: 7px;
+      position: relative;
+      z-index: 2;
+    }
+    .brand-logo {
+      height: 22px;
+      min-width: 86px;
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: 0 5px 14px rgba(28, 70, 45, .08);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 0 8px;
+      color: #258bcb;
+      font-size: 10px;
+      font-weight: 900;
+    }
+    .brand-mark {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: conic-gradient(from 30deg, #31c56b, #2b90d9, #31c56b);
+    }
+    .brand-x {
+      color: #7b8e86;
+      font-size: 16px;
+      line-height: 1;
+      font-weight: 700;
+    }
+    .brand-pill {
+      height: 22px;
+      border-radius: 8px;
+      background: linear-gradient(180deg, #28c66a, #18a95a);
+      color: #fff;
+      padding: 0 11px;
+      display: inline-flex;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 950;
+      box-shadow: 0 5px 13px rgba(31, 177, 92, .18);
+    }
+    .fusion {
+      position: absolute;
+      right: 14px;
+      top: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: #1d332b;
+      font-size: 11px;
+      font-weight: 950;
+      z-index: 2;
+    }
+    .fusion b {
+      height: 22px;
+      min-width: 31px;
+      border-radius: 9px;
+      background: #d9f8e4;
+      color: #19a85b;
+      display: inline-grid;
+      place-items: center;
+      font-size: 14px;
+    }
+
+    .hero h1 {
+      margin: 0;
+      width: 196px;
+      font-size: 22px;
+      line-height: 1.12;
+      font-weight: 950;
+    }
+    .hero h1 span { color: var(--green-dark); }
+    .hero-benefits {
+      margin: 8px 0 0;
+      padding: 0;
+      width: 205px;
+      list-style: none;
+      display: grid;
+      gap: 4px;
+      color: #2f403a;
+      font-size: 10px;
+      line-height: 1.15;
+      font-weight: 850;
+      position: relative;
+      z-index: 2;
+    }
+    .hero-benefits li {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .benefit-icon {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: #dcf8e7;
+      color: #1aae5e;
+      display: inline-grid;
+      place-items: center;
+      font-size: 10px;
+      font-weight: 950;
+      flex: 0 0 auto;
+    }
+    .hero-benefits strong { color: #18a85d; font-size: 11px; }
+    .hero-price {
+      position: absolute;
+      right: 25px;
+      top: 50px;
+      text-align: right;
+      color: #fff;
+      font-size: 33px;
+      line-height: 1;
+      font-weight: 950;
+      z-index: 2;
+    }
+    .hero-price small { display: block; margin-top: 4px; font-size: 12px; font-weight: 850; }
+    .people {
+      position: absolute;
+      right: 27px;
+      bottom: 39px;
+      width: 108px;
+      height: 56px;
+      border-radius: 999px 999px 18px 18px;
+      background:
+        radial-gradient(circle at 25% 41%, #ffd0a1 0 9px, transparent 10px),
+        radial-gradient(circle at 51% 30%, #efb584 0 11px, transparent 12px),
+        radial-gradient(circle at 76% 42%, #ffd0a1 0 9px, transparent 10px),
+        linear-gradient(90deg, #e9f7ee, #fff3dc 62%, #e5f6ed);
+      box-shadow: 0 9px 18px rgba(20, 111, 61, .16);
+      z-index: 1;
+    }
+    .service-tags {
+      position: absolute;
+      right: 15px;
+      bottom: 63px;
+      display: grid;
+      gap: 3px;
+      z-index: 2;
+    }
+    .service-tags span {
+      min-width: 54px;
+      height: 17px;
+      border-radius: 9px;
+      background: rgba(255,255,255,.86);
+      color: #179653;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      font-weight: 950;
+    }
+    .hero button {
+      position: absolute;
+      right: 18px;
+      bottom: 13px;
+      width: 116px;
+      height: 31px;
+      border: 0;
+      border-radius: 16px;
+      background: #fff;
+      color: var(--green-dark);
+      font-size: 13px;
+      font-weight: 950;
+      box-shadow: 0 8px 18px rgba(15, 104, 55, .18);
+      cursor: pointer;
+    }
+
+    .subsidy {
+      margin-top: 10px;
+      min-height: 44px;
+      border-radius: 10px;
+      background: #fff9ef;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 12px;
+      color: #936a3c;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .subsidy .icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      background: #ffedd4;
+      color: #e28725;
+      display: grid;
+      place-items: center;
+      font-weight: 950;
+      flex: 0 0 auto;
+    }
+    .subsidy b { color: #ef8521; }
+
+    .section-head {
+      margin: 16px 3px 9px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+    .section-head h2 { margin: 0; font-size: 18px; line-height: 1; font-weight: 950; }
+    .section-head span { color: var(--muted); font-size: 12px; font-weight: 800; }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+      padding: 5px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.76);
+      box-shadow: var(--shadow);
+    }
+    .tab {
+      border: 0;
+      height: 40px;
+      border-radius: 14px;
+      background: transparent;
+      color: #778880;
+      font-weight: 950;
+      cursor: pointer;
+    }
+    .tab.active {
+      color: #fff;
+      background: linear-gradient(180deg, #37cc72, #23b75f);
+      box-shadow: 0 8px 16px rgba(39, 186, 98, .22);
+    }
+
+    .tier-card {
+      border-radius: 18px;
+      background: rgba(255,255,255,.94);
+      box-shadow: var(--shadow);
+      padding: 12px;
+      display: grid;
+      grid-template-columns: 105px 1fr;
+      gap: 10px;
+      align-items: stretch;
+      height: 352px;
+      overflow: hidden;
+    }
+
+    .tier-side {
+      border-radius: 15px;
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      position: relative;
+      overflow: hidden;
+      height: 100%;
+      min-height: 0;
+    }
+    .tier-side:after {
+      content: "";
+      position: absolute;
+      width: 96px;
+      height: 96px;
+      right: -45px;
+      bottom: -34px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.64);
+    }
+    .tone-a { background: linear-gradient(180deg, #effaf1, #e4f6e9); color: #24935b; }
+    .tone-b { background: linear-gradient(180deg, #eff5ff, #e4eefc); color: #4d81c7; }
+    .tone-c { background: linear-gradient(180deg, #fff4e4, #ffebd0); color: #de7b24; }
+    .side-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 11px;
+      background: rgba(255,255,255,.74);
+      position: relative;
+    }
+    .side-icon:before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 2px solid currentColor;
+      border-radius: 4px;
+      transform: rotate(45deg);
+    }
+    .side-name { position: relative; z-index: 1; margin-top: 76px; font-size: 25px; line-height: 1.12; font-weight: 950; }
+    .side-desc { position: relative; z-index: 1; margin-top: 10px; color: #80918a; font-size: 12px; line-height: 1.35; font-weight: 850; }
+    .side-range { position: relative; z-index: 1; margin-top: 6px; color: inherit; font-size: 12px; font-weight: 950; opacity: .78; }
+
+    .tier-main {
+      min-width: 0;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .tier-note {
+      min-height: 44px;
+      border-radius: 14px;
+      background: #f7faf7;
+      color: #667a71;
+      padding: 8px 10px;
+      font-size: 11px;
+      line-height: 1.35;
+      font-weight: 800;
+    }
+    .package-list {
+      display: grid;
+      gap: 8px;
+      height: 275px;
+      max-height: 275px;
+      overflow-y: auto;
+      padding-right: 2px;
+      scrollbar-width: none;
+    }
+    .package-list::-webkit-scrollbar { display: none; }
+    .package {
+      width: 100%;
+      min-height: 68px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
+      padding: 9px 10px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      align-items: center;
+      text-align: left;
+      box-shadow: 0 6px 16px rgba(39, 65, 50, .05);
+      cursor: pointer;
+    }
+    .package:active, .hero button:active, .subsidy:active, .tab:active, .match-btn:active { transform: scale(.985); }
+    .package h3 { margin: 0; font-size: 14px; line-height: 1.22; font-weight: 950; color: #263930; }
+    .package p { margin: 5px 0 0; color: var(--muted); font-size: 11px; line-height: 1.25; font-weight: 800; }
+    .price { color: var(--orange); font-size: 21px; font-weight: 950; white-space: nowrap; }
+    .price small { color: #9aa7a1; font-size: 10px; font-weight: 850; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 18px;
+      min-width: 34px;
+      padding: 0 6px;
+      margin-left: 5px;
+      border-radius: 10px;
+      background: #fff1df;
+      color: #eb8b28;
+      font-size: 10px;
+      font-weight: 950;
+      vertical-align: 1px;
+    }
+
+    .match-bar {
+      margin-top: 10px;
+      min-height: 60px;
+      border-radius: 18px;
+      background: #fff;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1fr 112px;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+    }
+    .match-bar b { display: block; font-size: 16px; line-height: 1; font-weight: 950; }
+    .match-bar span { display: block; margin-top: 6px; color: var(--muted); font-size: 12px; font-weight: 800; }
+    .match-btn {
+      height: 36px;
+      border: 0;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #35ce72, #22b75d);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 950;
+      box-shadow: 0 8px 16px rgba(34, 182, 96, .22);
+      cursor: pointer;
+    }
+
+    .original-products {
+      margin-top: 12px;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      background: #fff;
+    }
+    .original-products img {
+      width: 100%;
+      display: block;
+    }
+
+    .bottom {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 72px;
+      background: rgba(255,255,255,.96);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      box-shadow: 0 -8px 24px rgba(30, 58, 43, .08);
+      padding-top: 8px;
+      z-index: 10;
+    }
+    .nav-item { color: #9ba39f; display: grid; justify-items: center; align-content: start; gap: 5px; font-size: 11px; font-weight: 850; }
+    .nav-item.active { color: var(--green-dark); }
+    .nav-mark { width: 24px; height: 24px; border: 3px solid currentColor; border-radius: 8px; opacity: .75; }
+    .active .nav-mark { border-radius: 14px 14px 6px 6px; background: currentColor; box-shadow: inset 0 -9px 0 rgba(255,255,255,.72); }
+
+    .sheet-mask {
+      position: absolute;
+      inset: 0;
+      z-index: 30;
+      opacity: 0;
+      pointer-events: none;
+      background: rgba(22, 35, 29, .42);
+      transition: opacity .2s ease;
+    }
+    .sheet-mask.show { opacity: 1; pointer-events: auto; }
+    .sheet {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      max-height: 78%;
+      overflow: auto;
+      background: #fff;
+      border-radius: 24px 24px 0 0;
+      padding: 12px 16px 18px;
+      box-shadow: 0 -20px 50px rgba(24, 43, 33, .22);
+      transform: translateY(102%);
+      transition: transform .24s ease;
+    }
+    .sheet-mask.show .sheet { transform: translateY(0); }
+    .handle { width: 44px; height: 5px; border-radius: 5px; background: #dfe5e1; margin: 0 auto 14px; }
+    .sheet-head { display: flex; justify-content: space-between; gap: 14px; align-items: flex-start; margin-bottom: 12px; }
+    .sheet-title { margin: 0; font-size: 21px; line-height: 1.16; font-weight: 950; }
+    .sheet-sub { margin: 6px 0 0; color: var(--muted); font-size: 12px; line-height: 1.45; font-weight: 800; }
+    .sheet-price { color: #f08a23; font-size: 30px; line-height: 1; font-weight: 950; white-space: nowrap; }
+    .detail-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
+    .detail { border-radius: 13px; background: #f7faf7; padding: 10px; min-height: 58px; }
+    .detail b { display: block; font-size: 13px; margin-bottom: 4px; }
+    .detail span { color: #7a8983; font-size: 11px; line-height: 1.35; font-weight: 750; }
+    .service-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; max-height: 190px; overflow: auto; }
+    .service-list li { border: 1px solid var(--line); border-radius: 12px; padding: 9px 10px; display: flex; justify-content: space-between; gap: 10px; color: #52645d; font-size: 12px; font-weight: 800; }
+    .service-list strong { color: #26342f; font-size: 13px; }
+    .sheet-actions { display: grid; grid-template-columns: 1fr 1.4fr; gap: 10px; margin-top: 14px; }
+    .ghost-btn, .primary-btn { height: 42px; border-radius: 21px; border: 0; font-weight: 950; font-size: 14px; cursor: pointer; }
+    .ghost-btn { background: #eef8f1; color: var(--green-dark); }
+    .primary-btn { background: linear-gradient(180deg, #35ce72, #22b75d); color: #fff; }
+    .quiz { display: grid; gap: 10px; }
+    .question { font-weight: 950; font-size: 15px; }
+    .choices { display: grid; gap: 8px; }
+    .choice { border: 1px solid #e8eee9; border-radius: 13px; background: #fff; padding: 11px; text-align: left; color: #33443d; font-weight: 900; cursor: pointer; }
+    .choice.selected { border-color: #31c56b; background: #edfff3; color: var(--green-dark); }
+    .result { display: none; border-radius: 15px; background: #f4fff7; padding: 12px; border: 1px solid #d8f2e1; }
+    .result.show { display: block; }
+    .result b { display: block; font-size: 16px; margin-bottom: 5px; color: var(--green-dark); }
+    .result p { margin: 0; font-size: 12px; line-height: 1.55; color: #61736c; font-weight: 800; }
+  </style>
+</head>
+<body>
+  <main class="phone">
+    <div class="status">
+      <span>2:16</span>
+      <div class="net"><i></i><i></i><i></i><i></i><span>5G</span><span>70%</span></div>
+    </div>
+    <div class="top">
+      <div></div>
+      <div>服务</div>
+      <div class="more">···</div>
+    </div>
+    <div class="green-top">
+      <div class="search"><span class="glass"></span>搜索养老服务、套餐、服务包...</div>
+    </div>
+
+    <div class="scroll">
+      <section class="hero" data-action="match">
+        <img src="./original-campaign-banner.png" alt="充话费送养老服务 一元孝行天下" />
+      </section>
+
+      <div class="subsidy" data-action="subsidy">
+        <div class="icon">补</div>
+        <div>可对接政府养老服务补贴、国补消费券，最高可抵 <b>¥800</b></div>
+      </div>
+
+      <div class="section-head">
+        <h2>服务包选择</h2>
+        <span>据老人照护状态分档</span>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active" data-tier="A">A档 基础</button>
+        <button class="tab" data-tier="B">B档 养护</button>
+        <button class="tab" data-tier="C">C档 专业</button>
+      </div>
+
+      <section class="tier-card">
+        <aside class="tier-side tone-a" id="tierSide">
+          <div class="side-icon"></div>
+          <div>
+            <div class="side-name" id="sideName">基础<br>照料</div>
+            <div class="side-desc" id="sideDesc">自理/轻度空巢老人</div>
+            <div class="side-range" id="sideRange">¥100-200</div>
+          </div>
+        </aside>
+        <div class="tier-main">
+          <div class="tier-note" id="tierNote">仅需基础探访、简单清洁与常规健康监测，无失能、无复杂护理需求。</div>
+          <div class="package-list" id="packageList"></div>
+        </div>
+      </section>
+
+      <div class="match-bar">
+        <div>
+          <b>不知道选哪档？</b>
+          <span>按自理能力、护理需求推荐套餐</span>
+        </div>
+        <button class="match-btn" data-action="match">帮我匹配</button>
+      </div>
+
+      <section class="original-products">
+        <img src="./original-product-list-section.png" alt="融合养老商品套餐列表" />
+      </section>
+    </div>
+
+    <nav class="bottom">
+      <div class="nav-item"><div class="nav-mark"></div><span>首页</span></div>
+      <div class="nav-item active"><div class="nav-mark"></div><span>服务+</span></div>
+      <div class="nav-item"><div class="nav-mark"></div><span>工作台</span></div>
+      <div class="nav-item"><div class="nav-mark"></div><span>我的</span></div>
+    </nav>
+
+    <div class="sheet-mask" id="sheetMask">
+      <div class="sheet" id="sheet"></div>
+    </div>
+  </main>
+
+  <script>
+    const tiers = {
+      A: {
+        sideClass: "tone-a", name: "基础<br>照料", desc: "自理/轻度空巢老人", range: "¥100-200",
+        note: "仅需基础探访、简单清洁与常规健康监测，无失能、无复杂护理需求。",
+        packages: ["A1", "A2"]
+      },
+      B: {
+        sideClass: "tone-b", name: "综合<br>养护", desc: "半自理/慢病/中度失能", range: "¥300-1000",
+        note: "包含完整生活照料、基础护理、康复训练、排泄护理及远程关怀，满足中度照护需求。",
+        packages: ["B1", "B2", "B3", "B4", "B5", "B6", "B7", "B8"]
+      },
+      C: {
+        sideClass: "tone-c", name: "专业<br>照护", desc: "重度失能/长期卧床", range: "¥1200-1600",
+        note: "配备全日陪护、专业医疗护理、高频康复、认知干预，面向重症和完全失能照护。",
+        packages: ["C1", "C2", "C3"]
+      }
+    };
+
+    const packages = {
+      A1:{name:"暖心基础包",price:"¥100",tag:"自理/轻度空巢老人",brief:"探访2次｜个人清洁1次｜健康监测4次",desc:"高频安全守护+简易生活照料，解决独居老人基础健康监测与日常卫生需求。",details:[["适用人群","自理、独居、空巢老人"],["服务频次","约7次/月"],["核心权益","探访、清洁、健康监测"],["照护强度","基础安全守护"]],services:[["上门探访","2次"],["个人清洁","1次"],["健康监测","4次"]]},
+      A2:{name:"生活照料包",price:"¥200",tag:"基础生活照料需求",brief:"助洁全项｜助餐3次｜探访2次",desc:"基础生活照料全覆盖，解决老人吃饭、清洁、安全三大刚需。",details:[["适用人群","自理/轻度照护"],["服务频次","约10次/月"],["核心权益","助洁全项、助餐、探访"],["照护强度","基础生活协助"]],services:[["助洁全项","1次"],["上门探访","2次"],["助餐服务","3次"],["健康监测","4次"]]},
+      B1:{name:"健康养护包",price:"¥300",tag:"慢病/半失能老人",brief:"生活照料｜健康护理｜远程关怀",desc:"生活照料与健康护理双保障，适配慢病、半失能老人的高频护理需求。",details:[["适用人群","半自理/慢病"],["服务频次","约16次/月"],["优惠说明","原价315，打包300"],["核心权益","擦浴、助洁、排泄护理"]],services:[["上门擦浴","1次"],["助洁全项","1次"],["上门探访","2次"],["助餐服务","2次"],["排泄护理","2次"],["健康监测","4次"],["远程关怀","4次"]]},
+      B2:{name:"基础康复包",price:"¥400",tag:"有肢体活动需求",brief:"探访4次｜康复训练1次｜监测6次",desc:"在生活照料基础上增加基础康复训练，适配有肢体活动需求的半自理老人。",details:[["适用人群","半自理/康复需求"],["服务频次","约17次/月"],["优惠说明","原价405，打包400"],["核心权益","康复训练、探访、监测"]],services:[["上门擦浴","1次"],["助洁全项","1次"],["上门探访","4次"],["肢体康复训练","1次"],["健康监测","6次"],["远程关怀","4次"]]},
+      B3:{name:"全维生活包",price:"¥500",tag:"中度失能日常照护",brief:"擦浴2次｜助餐4次｜排泄护理4次",desc:"高频生活照料+基础护理，覆盖中度失能老人日常刚需。",details:[["适用人群","中度失能"],["服务频次","约23次/月"],["服务重点","擦浴、助餐、排泄护理"],["补贴提示","可按条件抵扣"]],services:[["上门擦浴","2次"],["助洁全项","1次"],["上门探访","4次"],["助餐服务","4次"],["排泄护理","4次"],["健康监测","6次"],["远程关怀","2次"]]},
+      B4:{name:"康复护理包",price:"¥600",tag:"慢病康复需求",brief:"助洁2次｜康复训练1次｜监测6次",desc:"高频生活照料+专项康复训练，适配有基础康复需求的慢病老人。",details:[["适用人群","慢病/基础康复"],["服务频次","约21次/月"],["优惠说明","原价620，打包600"],["核心权益","康复、助洁、健康管理"]],services:[["上门擦浴","2次"],["助洁全项","2次"],["上门探访","4次"],["肢体康复训练","1次"],["助餐服务","2次"],["健康监测","6次"],["远程关怀","4次"]]},
+      B5:{name:"失能照护包",price:"¥700",tag:"中重度失能老人",brief:"排泄护理4次｜护理协助2次｜助餐3次",desc:"全项生活照料+高频护理协助，适配中度/重度失能老人的日常照护需求。",details:[["适用人群","中重度失能"],["服务频次","约27次/月"],["核心权益","排泄护理、翻身拍背"],["照护重点","减少家属照护压力"]],services:[["上门擦浴","2次"],["助洁全项","2次"],["上门探访","4次"],["排泄护理","4次"],["护理协助","2次"],["助餐服务","3次"],["健康监测","6次"],["远程关怀","4次"]]},
+      B6:{name:"尊享照护包",price:"¥800",tag:"重度失能/认知障碍",brief:"助浴1次｜认知训练1次｜护理照护",desc:"全维度生活照料+专项康复/认知训练，适配高龄重度失能或认知障碍老人。",details:[["适用人群","重度失能/认知障碍"],["服务频次","约24次/月"],["优惠说明","原价830，打包800"],["核心权益","助浴、认知训练、护理"]],services:[["上门擦浴","2次"],["助浴","1次"],["助洁全项","2次"],["上门探访","4次"],["排泄护理","4次"],["认知能力训练","1次"],["健康监测","6次"],["远程关怀","4次"]]},
+      B7:{name:"深度康复养护包",price:"¥900",tag:"术后恢复/行动障碍",brief:"康复训练2次｜排泄护理4次｜监测8次",desc:"全套生活照料+系统化康复训练+高频健康管理，满足术后恢复、行动障碍人群长期照护需求。",details:[["适用人群","术后恢复/行动障碍"],["服务频次","约29次/月"],["优惠说明","原价950，打包900"],["核心权益","系统康复、高频健康管理"]],services:[["上门擦浴","2次"],["助洁全项","2次"],["上门探访","4次"],["肢体康复训练","2次"],["排泄护理","4次"],["助餐服务","3次"],["健康监测","8次"],["远程关怀","4次"]]},
+      B8:{name:"日间专属陪护包",price:"¥1000",tag:"白天无人照料",brief:"日间陪护4小时｜助浴1次｜全项护理",desc:"日间专人值守陪护+全项生活护理+心理疏导，解决白天无人照料难题。",details:[["适用人群","日间无人照料"],["服务频次","含4小时日间陪护"],["优惠说明","原价1040，打包1000"],["核心权益","日间值守、心理疏导"]],services:[["上门擦浴","2次"],["助浴","1次"],["助洁全项","2次"],["日间陪护","1次"],["翻身拍背护理","4次"],["排泄护理","4次"],["助餐服务","3次"],["健康监测","8次"],["远程关怀","4次"]]},
+      C1:{name:"全日照护康复包",price:"¥1200",tag:"长期卧床/认知退化",brief:"助浴2次｜康复2次｜认知训练2次",desc:"高频生活护理+全套康复理疗+认知干预，针对长期卧床、认知退化人群综合照护。",details:[["适用人群","长期卧床/重度失能"],["服务频次","约27次/月"],["优惠说明","原价1370，打包1200"],["核心权益","助浴、康复、认知干预"]],services:[["上门擦浴","3次"],["助浴","2次"],["助洁全项","2次"],["肢体康复训练","2次"],["认知能力训练","2次"],["翻身拍背护理","4次"],["排泄护理","4次"],["健康监测","8次"]]},
+      C2:{name:"专业医疗辅助照护包",price:"¥1400",tag:"基础医疗护理需求",brief:"专项护理2次｜康复2次｜健康记录",desc:"基础生活照护+专业护理操作+康复干预，适配有基础医疗护理需求的高龄重症老人。",details:[["适用人群","重症/医疗辅助需求"],["服务频次","约27次/月"],["优惠说明","原价1410，打包1400"],["核心权益","专项护理、管路照护"]],services:[["上门擦浴","3次"],["助浴","2次"],["助洁全项","2次"],["专项护理","2次"],["肢体康复训练","2次"],["翻身拍背护理","4次"],["排泄护理","4次"],["健康监测","8次"]]},
+      C3:{name:"高端全天尊享照护包",price:"¥1600",tag:"完全失能/重度失智",brief:"全日陪护｜专业护理｜心理陪伴",desc:"全流程全天候配套服务+专业护理+康复+心理陪伴，适合完全丧失自理能力、家属无法贴身照料人群。",details:[["适用人群","完全失能/重度失智"],["服务频次","约29次/月"],["优惠说明","原价1745，打包1600"],["核心权益","全日陪护、心理陪伴"]],services:[["上门擦浴","3次"],["助浴","2次"],["助洁全项","3次"],["全日陪护","1次"],["认知+心理疏导","2次"],["肢体康复训练","2次"],["翻身拍背护理","4次"],["排泄护理","4次"],["健康监测","8次"]]}
+    };
+
+    const tierSide = document.getElementById("tierSide");
+    const sideName = document.getElementById("sideName");
+    const sideDesc = document.getElementById("sideDesc");
+    const sideRange = document.getElementById("sideRange");
+    const tierNote = document.getElementById("tierNote");
+    const packageList = document.getElementById("packageList");
+    const sheetMask = document.getElementById("sheetMask");
+    const sheet = document.getElementById("sheet");
+
+    function renderTier(key) {
+      const tier = tiers[key];
+      tierSide.className = `tier-side ${tier.sideClass}`;
+      sideName.innerHTML = tier.name;
+      sideDesc.textContent = tier.desc;
+      sideRange.textContent = tier.range;
+      tierNote.textContent = tier.note;
+      packageList.innerHTML = tier.packages.map((id, index) => {
+        const pkg = packages[id];
+        const hot = index === 0 ? '<span class="badge">推荐</span>' : "";
+        return `<button class="package" data-package="${id}">
+          <div>
+            <h3>${pkg.name}${hot}</h3>
+            <p>${pkg.brief}</p>
+          </div>
+          <div class="price">${pkg.price}<small>/月</small></div>
+        </button>`;
+      }).join("");
+    }
+
+    function openSheet(html) {
+      sheet.innerHTML = html;
+      sheetMask.classList.add("show");
+    }
+    function closeSheet() { sheetMask.classList.remove("show"); }
+
+    function packageSheet(pkg) {
+      return `
+        <div class="handle"></div>
+        <div class="sheet-head">
+          <div>
+            <h3 class="sheet-title">${pkg.name}</h3>
+            <p class="sheet-sub">${pkg.tag}<br>${pkg.desc}</p>
+          </div>
+          <div class="sheet-price">${pkg.price}</div>
+        </div>
+        <div class="detail-grid">
+          ${pkg.details.map(item => `<div class="detail"><b>${item[0]}</b><span>${item[1]}</span></div>`).join("")}
+        </div>
+        <ul class="service-list">
+          ${pkg.services.map(item => `<li><strong>${item[0]}</strong><span>${item[1]}</span></li>`).join("")}
+        </ul>
+        <div class="sheet-actions">
+          <button class="ghost-btn" data-close>再看看</button>
+          <button class="primary-btn">立即订购</button>
+        </div>`;
+    }
+
+    function subsidySheet() {
+      return `
+        <div class="handle"></div>
+        <div class="sheet-head">
+          <div>
+            <h3 class="sheet-title">补贴抵扣说明</h3>
+            <p class="sheet-sub">所有服务项目及定价参照阆中市本地养老服务相关标准执行，可对接政府养老服务补贴、国补消费券抵扣使用。</p>
+          </div>
+          <div class="sheet-price">¥800</div>
+        </div>
+        <div class="detail-grid">
+          <div class="detail"><b>合规性</b><span>参照本地养老服务相关标准</span></div>
+          <div class="detail"><b>灵活性</b><span>支持项目替换、次数增减</span></div>
+          <div class="detail"><b>服务保障</b><span>人员审核培训、持证上岗</span></div>
+          <div class="detail"><b>过程留痕</b><span>可追溯、可回访</span></div>
+        </div>
+        <div class="sheet-actions">
+          <button class="ghost-btn" data-close>知道了</button>
+          <button class="primary-btn" data-action="match">帮我匹配套餐</button>
+        </div>`;
+    }
+
+    function matcherSheet() {
+      return `
+        <div class="handle"></div>
+        <div class="sheet-head">
+          <div>
+            <h3 class="sheet-title">帮我匹配服务包</h3>
+            <p class="sheet-sub">按老人自理能力和护理需求，推荐 A/B/C 对应档位。</p>
+          </div>
+        </div>
+        <div class="quiz">
+          <div class="question">老人目前的自理情况？</div>
+          <div class="choices">
+            <button class="choice" data-score="1">基本自理，只需要探访和基础照料</button>
+            <button class="choice" data-score="2">半自理/慢病，需要生活照料和护理</button>
+            <button class="choice" data-score="3">长期卧床/重度失能，需要专业照护</button>
+          </div>
+          <div class="question">主要需要哪类服务？</div>
+          <div class="choices">
+            <button class="choice" data-score="1">探访、清洁、健康监测</button>
+            <button class="choice" data-score="2">擦浴、助餐、排泄护理、康复训练</button>
+            <button class="choice" data-score="3">全日陪护、专项护理、认知/心理陪伴</button>
+          </div>
+          <div class="result" id="matchResult">
+            <b>推荐：B档 综合养护 ¥300-1000</b>
+            <p>适合半自理、慢病、中度失能或术后恢复老人，可优先查看健康养护包、全维生活包、尊享照护包。</p>
+          </div>
+        </div>
+        <div class="sheet-actions">
+          <button class="ghost-btn" data-close>关闭</button>
+          <button class="primary-btn" id="calcMatch">生成推荐</button>
+        </div>`;
+    }
+
+    document.addEventListener("click", (event) => {
+      const target = event.target.closest("[data-tier], [data-package], [data-action], [data-close], .choice, #calcMatch");
+      if (!target) {
+        if (event.target === sheetMask) closeSheet();
+        return;
+      }
+      if (target.dataset.tier) {
+        document.querySelectorAll(".tab").forEach(tab => tab.classList.remove("active"));
+        target.classList.add("active");
+        renderTier(target.dataset.tier);
+        return;
+      }
+      if (target.dataset.package) {
+        openSheet(packageSheet(packages[target.dataset.package]));
+        return;
+      }
+      if (target.dataset.action === "subsidy") {
+        openSheet(subsidySheet());
+        return;
+      }
+      if (target.dataset.action === "match") {
+        openSheet(matcherSheet());
+        return;
+      }
+      if (target.dataset.close !== undefined) {
+        closeSheet();
+        return;
+      }
+      if (target.classList.contains("choice")) {
+        target.parentElement.querySelectorAll(".choice").forEach(choice => choice.classList.remove("selected"));
+        target.classList.add("selected");
+        return;
+      }
+      if (target.id === "calcMatch") {
+        const selected = [...document.querySelectorAll(".choice.selected")];
+        const score = selected.reduce((sum, item) => sum + Number(item.dataset.score || 0), 0);
+        const result = document.getElementById("matchResult");
+        if (score <= 2) {
+          result.innerHTML = "<b>推荐：A档 基础照料 ¥100-200</b><p>适合自理或轻度空巢老人，重点解决探访陪伴、个人清洁和健康监测。</p>";
+        } else if (score <= 4) {
+          result.innerHTML = "<b>推荐：B档 综合养护 ¥300-1000</b><p>适合半自理、慢病、中度失能或术后恢复老人，覆盖生活照料、护理、康复和远程关怀。</p>";
+        } else {
+          result.innerHTML = "<b>推荐：C档 专业照护 ¥1200-1600</b><p>适合重度失能、长期卧床、重症术后或完全失能老人，重点提供全日陪护、专项护理和高频康复。</p>";
+        }
+        result.classList.add("show");
+      }
+    });
+
+    renderTier("A");
+  </script>
+</body>
+</html>
